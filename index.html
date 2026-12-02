@@ -1,16 +1,468 @@
 <!doctype html>
-<html lang="<!-- figma:lang -->">
+<html lang="pt-BR">
   <head>
-    <!-- figma:head-start -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title><!-- figma:title --></title>
-    <!-- figma:head-end -->
+    <meta
+      name="description"
+      content="NexoPay — plataforma financeira desktop para gestão de conta, transações e investimentos."
+    />
+    <title>NexoPay | Plataforma Financeira</title>
+    <script type="module" src="/src/main.js"></script>
   </head>
   <body>
-    <!-- figma:body-start -->
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-    <!-- figma:body-end -->
+    <main id="app">
+      <section id="login-screen" class="login-layout min-h-screen">
+        <div class="login-brand relative flex flex-col justify-between overflow-hidden px-16 py-14">
+          <div class="grid-pattern absolute inset-0" aria-hidden="true"></div>
+          <div class="brand-glow absolute" aria-hidden="true"></div>
+
+          <header class="relative z-10">
+            <p class="font-display text-lg font-semibold uppercase tracking-[0.14em] text-accent">
+              NexoPay
+            </p>
+            <p class="mt-1 font-mono text-xs tracking-wider text-slate-400">Plataforma Financeira</p>
+          </header>
+
+          <div class="relative z-10">
+            <p class="mb-5 font-mono text-xs uppercase tracking-[0.18em] text-slate-400">
+              Controle. Clareza. Crescimento.
+            </p>
+            <h1 class="font-display text-5xl font-semibold leading-[1.08] text-white">
+              Suas finanças<br />
+              <span class="text-accent">inteligentes</span><br />
+              em um lugar.
+            </h1>
+            <p class="mt-6 max-w-md text-sm leading-7 text-slate-300">
+              Gerencie investimentos, realize transferências e acompanhe cada centavo com clareza
+              e segurança.
+            </p>
+            <div class="mt-10 flex gap-12" aria-label="Indicadores da plataforma">
+              <div>
+                <strong class="font-display text-xl text-white">R$ 2,4 bi</strong>
+                <p class="mt-1 font-mono text-xs text-slate-400">Gerenciados</p>
+              </div>
+              <div>
+                <strong class="font-display text-xl text-white">840 mil</strong>
+                <p class="mt-1 font-mono text-xs text-slate-400">Clientes</p>
+              </div>
+              <div>
+                <strong class="font-display text-xl text-white">99,98%</strong>
+                <p class="mt-1 font-mono text-xs text-slate-400">Uptime</p>
+              </div>
+            </div>
+          </div>
+
+          <p class="relative z-10 font-mono text-xs text-slate-500">
+            © 2026 NexoPay · Todos os direitos reservados
+          </p>
+        </div>
+
+        <div class="flex flex-col justify-center border-l border-white/5 bg-navy-800 px-12 py-14">
+          <div class="mx-auto w-full max-w-sm">
+            <p class="mb-2 font-mono text-xs uppercase tracking-[0.16em] text-slate-400">
+              Acesso à plataforma
+            </p>
+            <h2 class="mb-10 font-display text-2xl font-semibold text-white">Bem-vindo de volta</h2>
+
+            <form id="login-form" class="space-y-5" novalidate>
+              <div>
+                <label class="label-dark" for="login-email">E-mail</label>
+                <input
+                  id="login-email"
+                  class="input-dark"
+                  type="email"
+                  placeholder="seu@email.com"
+                  autocomplete="email"
+                />
+              </div>
+              <div>
+                <div class="mb-2 flex items-center justify-between">
+                  <label class="label-dark !mb-0" for="login-password">Senha</label>
+                  <button class="font-mono text-[11px] text-accent" type="button">
+                    Esqueci a senha
+                  </button>
+                </div>
+                <input
+                  id="login-password"
+                  class="input-dark"
+                  type="password"
+                  placeholder="••••••••"
+                  autocomplete="current-password"
+                />
+              </div>
+              <div
+                id="login-error"
+                class="hidden border border-red-400/30 bg-red-500/10 px-4 py-3 font-mono text-xs text-red-300"
+                role="alert"
+              >
+                Preencha o e-mail e a senha para continuar.
+              </div>
+              <label class="flex cursor-pointer items-center gap-3 text-xs text-slate-300">
+                <input class="size-4 accent-accent" type="checkbox" />
+                <span class="font-mono">Manter conectado por 30 dias</span>
+              </label>
+              <button class="primary-button w-full" type="submit">Entrar na conta →</button>
+            </form>
+
+            <div class="my-7 flex items-center gap-4">
+              <span class="h-px flex-1 bg-white/10"></span>
+              <span class="font-mono text-xs text-slate-500">ou</span>
+              <span class="h-px flex-1 bg-white/10"></span>
+            </div>
+            <div class="space-y-3">
+              <button class="social-button" type="button"><span class="font-semibold">G</span> Continuar com Google</button>
+              <button class="social-button" type="button"><span class="font-semibold">BR</span> Entrar com Gov.br</button>
+            </div>
+            <p class="mt-8 text-center font-mono text-xs text-slate-500">
+              Não tem conta? <button class="text-accent" type="button">Cadastre-se grátis</button>
+            </p>
+            <p class="mt-6 border-t border-white/5 pt-6 text-center font-mono text-xs text-slate-500">
+              Conexão criptografada · SSL/TLS
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <div id="banking-app" class="hidden min-h-screen bg-canvas">
+        <header class="app-header fixed inset-x-0 top-0 z-50 flex h-12 items-center border-b border-white/5 bg-navy">
+          <a class="px-6 font-display text-sm font-semibold uppercase tracking-[0.14em] text-accent" href="#">
+            NexoPay
+          </a>
+          <button
+            id="mobile-menu-button"
+            class="mobile-menu-button"
+            type="button"
+            aria-controls="app-navigation"
+            aria-expanded="false"
+          >
+            <span></span><span></span><span></span>
+            <span class="sr-only">Abrir menu</span>
+          </button>
+          <nav id="app-navigation" class="app-navigation flex h-full items-center" aria-label="Navegação principal">
+            <button class="nav-button active" data-screen="dashboard">Dashboard</button>
+            <button class="nav-button" data-screen="registration">Cadastro</button>
+            <button class="nav-button" data-screen="transactions">Transações</button>
+            <button class="nav-button" data-screen="investments">Investimentos</button>
+            <button class="nav-button" data-screen="transfer">Transferência</button>
+          </nav>
+          <button id="logout-button" class="ml-auto mr-4 border border-white/10 bg-white/5 px-4 py-1.5 font-mono text-xs text-slate-300">
+            Sair
+          </button>
+        </header>
+
+        <div class="pt-12">
+          <section id="dashboard" class="app-screen">
+            <div class="bg-navy px-12 py-10 text-white">
+              <p class="mb-1 font-mono text-xs uppercase tracking-[0.16em] text-slate-400">
+                Segunda-feira, 21 de setembro de 2026
+              </p>
+              <h1 class="font-display text-3xl font-semibold">Olá, Marina Souza</h1>
+              <p class="mt-1 text-sm text-slate-300">Aqui está um resumo da sua conta NexoPay</p>
+            </div>
+            <div class="mx-auto max-w-[1400px] px-12 py-8">
+              <div class="mb-8 grid grid-cols-4 gap-5">
+                <article class="metric-card">
+                  <p class="eyebrow">Saldo disponível</p>
+                  <strong>R$ 48.320,00</strong>
+                  <span class="positive-pill">▲ +2,4%</span>
+                </article>
+                <article class="metric-card">
+                  <p class="eyebrow">Investido</p>
+                  <strong>R$ 124.000,00</strong>
+                  <span class="positive-pill">▲ +8,1%</span>
+                </article>
+                <article class="metric-card">
+                  <p class="eyebrow">Despesas do mês</p>
+                  <strong>R$ 6.840,00</strong>
+                  <span class="negative-pill">▼ +12%</span>
+                </article>
+                <article class="metric-card">
+                  <p class="eyebrow">Receita do mês</p>
+                  <strong>R$ 18.500,00</strong>
+                  <span class="positive-pill">▲ +4,6%</span>
+                </article>
+              </div>
+
+              <div class="grid grid-cols-3 gap-6">
+                <article class="panel col-span-2 overflow-hidden">
+                  <div class="flex items-center justify-between border-b border-border px-6 py-4">
+                    <h2 class="section-title">Movimentações recentes</h2>
+                    <button class="text-xs font-medium text-accent-dark" data-go="transactions">Ver todas →</button>
+                  </div>
+                  <div class="overflow-x-auto">
+                    <table class="data-table">
+                      <thead><tr><th>ID</th><th>Descrição</th><th>Categoria</th><th>Data</th><th class="text-right">Valor</th></tr></thead>
+                      <tbody>
+                        <tr><td>TXN-9821</td><td class="cell-main">Salário recebido</td><td><span class="tag">Entrada</span></td><td>21/09/2026</td><td class="amount-positive">+R$ 12.500,00</td></tr>
+                        <tr><td>TXN-9820</td><td class="cell-main">Netflix</td><td><span class="tag">Assinatura</span></td><td>20/09/2026</td><td class="amount-negative">-R$ 45,90</td></tr>
+                        <tr><td>TXN-9819</td><td class="cell-main">Supermercado Pão de Açúcar</td><td><span class="tag">Alimentação</span></td><td>19/09/2026</td><td class="amount-negative">-R$ 382,40</td></tr>
+                        <tr><td>TXN-9818</td><td class="cell-main">Transferência recebida</td><td><span class="tag">Entrada</span></td><td>18/09/2026</td><td class="amount-positive">+R$ 800,00</td></tr>
+                        <tr><td>TXN-9817</td><td class="cell-main">Aluguel</td><td><span class="tag">Moradia</span></td><td>15/09/2026</td><td class="amount-negative">-R$ 2.200,00</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </article>
+
+                <aside class="space-y-5">
+                  <article class="panel p-6">
+                    <h2 class="section-title mb-4">Alertas</h2>
+                    <div class="space-y-3">
+                      <p class="notice notice-blue">Fatura do cartão vence em 4 dias — R$ 1.240,00</p>
+                      <p class="notice notice-green">Meta de investimento atingida em 78%</p>
+                      <p class="notice notice-amber">Gastos com alimentação 18% acima da média</p>
+                    </div>
+                  </article>
+                  <article class="panel p-6">
+                    <h2 class="section-title mb-5">Gastos por categoria</h2>
+                    <div class="space-y-4">
+                      <div class="progress-row"><p><span>Moradia</span><b>R$ 2.200</b></p><div><i style="width:62%"></i></div></div>
+                      <div class="progress-row"><p><span>Alimentação</span><b>R$ 980</b></p><div><i style="width:28%"></i></div></div>
+                      <div class="progress-row"><p><span>Transporte</span><b>R$ 620</b></p><div><i style="width:18%"></i></div></div>
+                      <div class="progress-row"><p><span>Lazer</span><b>R$ 420</b></p><div><i style="width:12%"></i></div></div>
+                    </div>
+                  </article>
+                </aside>
+              </div>
+            </div>
+          </section>
+
+          <section id="registration" class="app-screen hidden">
+            <div class="registration-layout min-h-[calc(100vh-48px)]">
+              <aside class="flex flex-col justify-between bg-navy px-12 py-12 text-white">
+                <div>
+                  <p class="mb-2 font-mono text-xs uppercase tracking-[0.16em] text-slate-500">NexoPay</p>
+                  <h1 class="font-display text-3xl font-semibold leading-tight">Crie sua<br />conta gratuita</h1>
+                  <p class="mt-3 text-sm leading-6 text-slate-300">Acesso completo às principais funcionalidades da plataforma financeira.</p>
+                  <ol id="registration-steps" class="mt-12 space-y-5">
+                    <li class="step-item active"><span>1</span><div><b>Dados pessoais</b><small>Em andamento</small></div></li>
+                    <li class="step-item"><span>2</span><div><b>Acesso</b><small></small></div></li>
+                    <li class="step-item"><span>3</span><div><b>Endereço</b><small></small></div></li>
+                    <li class="step-item"><span>4</span><div><b>Conta</b><small></small></div></li>
+                  </ol>
+                </div>
+                <p class="text-xs leading-5 text-slate-500">Ao criar uma conta você concorda com nossos <span class="text-accent">Termos de Uso</span> e <span class="text-accent">Política de Privacidade</span>.</p>
+              </aside>
+              <div class="px-16 py-12">
+                <form id="registration-form" class="max-w-[600px]">
+                  <p id="step-counter" class="mb-1 font-mono text-xs uppercase tracking-[0.14em] text-slate-500">Passo 1 de 4</p>
+                  <h2 id="step-title" class="mb-8 font-display text-2xl font-semibold">Dados pessoais</h2>
+
+                  <div class="registration-panel space-y-5" data-step-panel="1">
+                    <div><label class="label-light">Nome completo</label><input class="input-light" name="name" placeholder="Marina de Souza Alves" /></div>
+                    <div class="grid grid-cols-2 gap-4">
+                      <div><label class="label-light">CPF</label><input class="input-light" placeholder="000.000.000-00" /></div>
+                      <div><label class="label-light">Data de nascimento</label><input class="input-light" type="date" /></div>
+                    </div>
+                    <div><label class="label-light">Telefone</label><input class="input-light" placeholder="(11) 99999-0000" /></div>
+                  </div>
+                  <div class="registration-panel hidden space-y-5" data-step-panel="2">
+                    <div><label class="label-light">E-mail</label><input class="input-light" name="email" type="email" placeholder="marina@email.com" /></div>
+                    <div><label class="label-light">Senha</label><input class="input-light" type="password" placeholder="Mínimo 8 caracteres" /></div>
+                    <div><label class="label-light">Confirmar senha</label><input class="input-light" type="password" placeholder="Repita a senha" /></div>
+                  </div>
+                  <div class="registration-panel hidden space-y-5" data-step-panel="3">
+                    <div class="grid grid-cols-4 gap-4">
+                      <div class="col-span-3"><label class="label-light">Logradouro</label><input class="input-light" placeholder="Rua, Avenida..." /></div>
+                      <div><label class="label-light">Número</label><input class="input-light" placeholder="123" /></div>
+                    </div>
+                    <div><label class="label-light">Complemento</label><input class="input-light" placeholder="Apto, bloco (opcional)" /></div>
+                    <div class="grid grid-cols-3 gap-4">
+                      <div class="col-span-2"><label class="label-light">Cidade</label><input class="input-light" placeholder="São Paulo" /></div>
+                      <div><label class="label-light">CEP</label><input class="input-light" placeholder="00000-000" /></div>
+                    </div>
+                  </div>
+                  <div class="registration-panel hidden space-y-5" data-step-panel="4">
+                    <div>
+                      <label class="label-light">Tipo de conta</label>
+                      <div class="grid grid-cols-2 gap-3">
+                        <button class="choice-card selected" type="button" data-account="Conta pessoal"><b>Conta pessoal</b><small>Para uso individual</small></button>
+                        <button class="choice-card" type="button" data-account="Conta empresarial"><b>Conta empresarial</b><small>Para pessoa jurídica</small></button>
+                      </div>
+                    </div>
+                    <div class="border border-accent bg-accent-light p-4">
+                      <h3 class="font-display text-sm font-semibold">Resumo</h3>
+                      <dl class="mt-3 space-y-2 font-mono text-xs">
+                        <div class="flex justify-between"><dt class="text-slate-500">Nome</dt><dd id="summary-name">—</dd></div>
+                        <div class="flex justify-between"><dt class="text-slate-500">E-mail</dt><dd id="summary-email">—</dd></div>
+                        <div class="flex justify-between"><dt class="text-slate-500">Tipo</dt><dd id="summary-account">Conta pessoal</dd></div>
+                      </dl>
+                    </div>
+                  </div>
+
+                  <div class="mt-8 flex items-center justify-between border-t border-border pt-6">
+                    <button id="registration-back" class="secondary-button invisible" type="button">← Voltar</button>
+                    <button id="registration-next" class="primary-button px-8" type="button">Continuar →</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </section>
+
+          <section id="transactions" class="app-screen hidden">
+            <div class="page-header">
+              <div>
+                <p class="eyebrow">Extrato</p>
+                <h1 class="page-title">Histórico de transações</h1>
+              </div>
+              <div class="flex gap-4">
+                <div class="summary-box"><span>Total</span><b id="tx-total">R$ 11.041,40</b></div>
+                <div class="summary-box"><span>Entradas</span><b class="text-accent-dark" id="tx-income">R$ 14.150,20</b></div>
+                <div class="summary-box"><span>Saídas</span><b class="text-red" id="tx-expense">-R$ 3.108,80</b></div>
+              </div>
+            </div>
+            <div class="transactions-layout mx-auto flex max-w-[1400px] gap-6 px-12 py-6">
+              <div class="min-w-0 flex-1">
+                <div class="filter-toolbar mb-5 flex items-center gap-3">
+                  <input id="tx-search" class="input-light !w-60" placeholder="Buscar transação..." />
+                  <div id="tx-filters" class="flex gap-1.5">
+                    <button class="filter-chip active" data-category="Todas">Todas</button>
+                    <button class="filter-chip" data-category="Receita">Receita</button>
+                    <button class="filter-chip" data-category="Alimentação">Alimentação</button>
+                    <button class="filter-chip" data-category="Moradia">Moradia</button>
+                    <button class="filter-chip" data-category="Saúde">Saúde</button>
+                    <button class="filter-chip" data-category="Transporte">Transporte</button>
+                  </div>
+                  <span id="tx-count" class="ml-auto font-mono text-xs text-slate-500"></span>
+                </div>
+                <div class="panel overflow-hidden">
+                  <table class="data-table">
+                    <thead><tr><th>ID</th><th>Descrição</th><th>Categoria</th><th>Método</th><th>Data</th><th class="text-right">Valor</th></tr></thead>
+                    <tbody id="transactions-body"></tbody>
+                  </table>
+                </div>
+              </div>
+              <aside id="transaction-detail" class="panel hidden w-72 self-start p-6"></aside>
+            </div>
+          </section>
+
+          <section id="investments" class="app-screen hidden">
+            <div class="border-b border-border bg-white px-12 py-8">
+              <div class="mx-auto max-w-[1400px]">
+                <p class="eyebrow">Carteira</p>
+                <h1 class="page-title mb-5">Portfólio de investimentos</h1>
+                <div class="grid grid-cols-4 gap-4">
+                  <div class="summary-card"><span>Total investido</span><b>R$ 100.460,00</b></div>
+                  <div class="summary-card"><span>Valor atual</span><b>R$ 111.605,00</b></div>
+                  <div class="summary-card"><span>Rendimento total</span><b class="text-accent-dark">R$ 11.145,00</b></div>
+                  <div class="summary-card"><span>Variação</span><b class="text-accent-dark">+11,09%</b></div>
+                </div>
+              </div>
+            </div>
+            <div class="investments-layout mx-auto grid max-w-[1400px] grid-cols-[1fr_300px] gap-6 px-12 py-6">
+              <div>
+                <div id="asset-filters" class="mb-5 flex gap-2">
+                  <button class="filter-chip active" data-type="Todos">Todos</button>
+                  <button class="filter-chip" data-type="Ação">Ações</button>
+                  <button class="filter-chip" data-type="FII">FII</button>
+                  <button class="filter-chip" data-type="Renda Fixa">Renda fixa</button>
+                  <button class="filter-chip" data-type="Cripto">Cripto</button>
+                </div>
+                <div class="panel overflow-hidden">
+                  <table class="data-table">
+                    <thead><tr><th>Ativo</th><th>Tipo</th><th>Qtd.</th><th>Preço médio</th><th>Preço atual</th><th>Total</th><th>Rentab.</th></tr></thead>
+                    <tbody id="assets-body"></tbody>
+                  </table>
+                </div>
+              </div>
+              <aside class="space-y-5">
+                <article class="panel p-6">
+                  <h2 class="section-title mb-5">Alocação por tipo</h2>
+                  <div class="mb-5 flex h-3 overflow-hidden rounded-full">
+                    <span class="w-[38%] bg-blue-500"></span><span class="w-[14%] bg-amber-500"></span><span class="w-[39%] bg-accent"></span><span class="w-[9%] bg-purple-500"></span>
+                  </div>
+                  <div class="space-y-3 text-xs">
+                    <p class="allocation-row"><span><i class="bg-blue-500"></i>Ação</span><b>38%</b></p>
+                    <p class="allocation-row"><span><i class="bg-amber-500"></i>FII</span><b>14%</b></p>
+                    <p class="allocation-row"><span><i class="bg-accent"></i>Renda fixa</span><b>39%</b></p>
+                    <p class="allocation-row"><span><i class="bg-purple-500"></i>Cripto</span><b>9%</b></p>
+                  </div>
+                </article>
+                <article class="panel p-6">
+                  <h2 class="section-title mb-3">Melhores ativos</h2>
+                  <p class="ranking-row"><span><i>1</i>BTC</span><b>+22,14%</b></p>
+                  <p class="ranking-row"><span><i>2</i>ITSA4</span><b>+15,69%</b></p>
+                  <p class="ranking-row"><span><i>3</i>CDB-BB-2028</span><b>+9,24%</b></p>
+                </article>
+              </aside>
+            </div>
+          </section>
+
+          <section id="transfer" class="app-screen hidden">
+            <div class="mx-auto max-w-[1100px] px-12 py-10">
+              <p class="eyebrow">Operações</p>
+              <h1 class="page-title mb-8">Transferência e pagamento</h1>
+
+              <div id="transfer-form-view" class="grid grid-cols-[1fr_360px] gap-6">
+                <div class="space-y-5">
+                  <article class="panel p-5">
+                    <label class="label-light">Tipo de transferência</label>
+                    <div class="grid grid-cols-2 gap-3">
+                      <button class="choice-card selected" type="button" data-method="pix"><b>PIX</b><small>Instantâneo, 24h</small></button>
+                      <button class="choice-card" type="button" data-method="ted"><b>TED</b><small>Dias úteis, até 17h</small></button>
+                    </div>
+                  </article>
+                  <article class="panel p-5">
+                    <h2 class="section-title mb-4">Destinatário</h2>
+                    <div id="pix-fields" class="space-y-4">
+                      <div>
+                        <label class="label-light">Tipo de chave PIX</label>
+                        <div class="flex gap-2">
+                          <button class="filter-chip active" type="button">CPF/CNPJ</button>
+                          <button class="filter-chip" type="button">E-mail</button>
+                          <button class="filter-chip" type="button">Telefone</button>
+                          <button class="filter-chip" type="button">Aleatória</button>
+                        </div>
+                      </div>
+                      <div><label class="label-light">Chave PIX</label><input id="pix-key" class="input-light" placeholder="Informe a chave PIX" /></div>
+                    </div>
+                    <div id="ted-fields" class="hidden grid-cols-2 gap-4">
+                      <div><label class="label-light">Banco</label><select class="input-light"><option>Selecione o banco</option><option>Itaú (341)</option><option>Bradesco (237)</option><option>Banco do Brasil (001)</option></select></div>
+                      <div><label class="label-light">Agência</label><input class="input-light" placeholder="0000" /></div>
+                      <div><label class="label-light">Conta</label><input class="input-light" placeholder="00000-0" /></div>
+                      <div><label class="label-light">Nome do titular</label><input class="input-light" placeholder="Nome completo" /></div>
+                    </div>
+                  </article>
+                  <article class="panel p-5">
+                    <h2 class="section-title mb-4">Valor e descrição</h2>
+                    <div class="space-y-4">
+                      <div><label class="label-light">Valor (R$)</label><input id="transfer-amount" class="input-light !font-mono !text-xl !font-semibold" placeholder="0,00" /><p class="mt-1.5 font-mono text-xs text-slate-500">Saldo disponível: R$ 48.320,00</p></div>
+                      <div><label class="label-light">Descrição (opcional)</label><input id="transfer-description" class="input-light" placeholder="Ex: Pagamento de serviços" /></div>
+                    </div>
+                  </article>
+                  <button id="review-transfer" class="primary-button w-full disabled:cursor-not-allowed disabled:opacity-40" type="button" disabled>Revisar transferência →</button>
+                </div>
+                <aside class="panel h-fit p-5">
+                  <h2 class="section-title mb-4">Contatos frequentes</h2>
+                  <div id="contacts" class="space-y-2"></div>
+                </aside>
+              </div>
+
+              <div id="transfer-confirm-view" class="panel mx-auto hidden max-w-[520px] p-8">
+                <p class="eyebrow">Confirmação</p>
+                <h2 class="mb-6 font-display text-xl font-semibold">Revise os dados</h2>
+                <div class="mb-6 border border-accent bg-accent-light p-5 text-center">
+                  <p class="font-mono text-xs uppercase tracking-wider text-accent-dark">Valor da transferência</p>
+                  <p id="confirm-amount" class="font-display text-3xl font-semibold"></p>
+                </div>
+                <dl id="transfer-summary" class="mb-6 space-y-1"></dl>
+                <div class="grid grid-cols-2 gap-3">
+                  <button id="edit-transfer" class="secondary-button" type="button">← Editar</button>
+                  <button id="confirm-transfer" class="primary-button" type="button">Confirmar transferência</button>
+                </div>
+              </div>
+
+              <div id="transfer-success-view" class="panel mx-auto hidden max-w-[480px] p-10 text-center">
+                <div class="mx-auto mb-6 flex size-16 items-center justify-center rounded-full bg-accent text-2xl font-bold">✓</div>
+                <h2 class="font-display text-2xl font-semibold">Transferência realizada!</h2>
+                <p id="success-message" class="mt-2 text-sm text-slate-500"></p>
+                <p class="mb-8 mt-6 font-mono text-xs text-slate-500">ID: TXN-9822 · 21/09/2026 às 14:32</p>
+                <button id="new-transfer" class="bg-navy px-8 py-2.5 font-display text-sm font-semibold text-white" type="button">Nova transferência</button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
   </body>
 </html>
