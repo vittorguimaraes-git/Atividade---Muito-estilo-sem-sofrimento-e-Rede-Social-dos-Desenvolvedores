@@ -1,0 +1,10 @@
+{
+  "description": "Streamline your fintech operations with intuitive desktop interfaces designed for user-friendly navigation, efficient data management, and enhanced visual organization.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
